@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fafafa" />
+  <title>LlamaGuard.SOL — AI Safety Consensus on Solana</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🛡️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="root">
+    <p class="boot">Loading LlamaGuard.SOL…</p>
+  </div>
+  <script>
+    window.onerror = function(msg, src, line, col, err) {
+      var root = document.getElementById('root');
+      var stack = err && err.stack ? err.stack.replace(/</g,'&lt;') : '';
+      root.innerHTML =
+        '<div class="error-boundary">' +
+        '<div class="error-boundary-label">Error</div>' +
+        '<h2>JavaScript Exception</h2>' +
+        '<p class="error-message">' + msg + '</p>' +
+        '<p class="error-source">' + (src||'') + ' line ' + line + ' col ' + col + '</p>' +
+        '<pre>' + stack + '</pre>' +
+        '</div>';
+    };
+    window.onunhandledrejection = function(evt) {
+      var root = document.getElementById('root');
+      root.innerHTML =
+        '<div class="error-boundary">' +
+        '<div class="error-boundary-label">Error</div>' +
+        '<h2>Unhandled Promise Rejection</h2>' +
+        '<p class="error-message">' + String(evt.reason) + '</p>' +
+        '<pre>' + (evt.reason && evt.reason.stack ? evt.reason.stack.replace(/</g,'&lt;') : '') + '</pre>' +
+        '</div>';
+    };
+  </script>
+  <script type="module">
+    import { Buffer } from 'https://esm.sh/buffer@6.0.3'
+    globalThis.Buffer = globalThis.Buffer || Buffer
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

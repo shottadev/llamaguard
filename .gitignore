@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+*.key
+*.pem
+buyer-keypair.json
+seller-keypair.json
+
+# Build output
+dist/
+build/
+
+# Locks
+package-lock.json
+yarn.lock
+
+# Misc
+*.log
+.vscode
+.DS_Store

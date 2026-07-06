@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>LlamaGuard.SOL — AI Safety Consensus on Solana</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="root">
+    <p class="boot">Loading LlamaGuard.SOL…</p>
+  </div>
+  <script>
+    window.onerror = function(msg, src, line, col, err) {
+      var root = document.getElementById('root');
+      var stack = err && err.stack ? err.stack.replace(/</g,'&lt;') : '';
+      root.innerHTML =
+        '<div style="background:#1a0000;border:2px solid #ff4757;border-radius:10px;padding:20px;margin:40px auto;max-width:700px;font-family:monospace;color:#ff6b6b">' +
+        '<h2 style="color:#ff4757;margin:0 0 12px">' + '\u26A0 JavaScript Error' + '</h2>' +
+        '<p style="color:#fff;font-size:1.1em;margin:0 0 8px">' + msg + '</p>' +
+        '<p style="color:#999;font-size:0.8em;margin:0 0 12px">' + (src||'') + ' line ' + line + ' col ' + col + '</p>' +
+        '<pre style="background:#111;color:#ff6b6b;padding:12px;border-radius:6px;overflow-x:auto;font-size:0.75em;line-height:1.4;white-space:pre-wrap">' + stack + '</pre>' +
+        '</div>';
+    };
+    window.onunhandledrejection = function(evt) {
+      var root = document.getElementById('root');
+      root.innerHTML =
+        '<div style="background:#1a0000;border:2px solid #ff4757;border-radius:10px;padding:20px;margin:40px auto;max-width:700px;font-family:monospace;color:#ff6b6b">' +
+        '<h2 style="color:#ff4757;margin:0 0 12px">' + '\u26A0 Unhandled Promise Rejection' + '</h2>' +
+        '<p style="color:#fff;font-size:1.1em;margin:0 0 8px">' + String(evt.reason) + '</p>' +
+        '<pre style="background:#111;color:#ff6b6b;padding:12px;border-radius:6px;overflow-x:auto;font-size:0.75em;line-height:1.4;white-space:pre-wrap">' + (evt.reason && evt.reason.stack ? evt.reason.stack.replace(/</g,'&lt;') : '') + '</pre>' +
+        '</div>';
+    };
+  </script>
+  <!-- React 18 + htm — no build step -->
+  <script type="module">
+    import { Buffer } from 'https://esm.sh/buffer@6.0.3'
+    globalThis.Buffer = globalThis.Buffer || Buffer
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "@pay/example-llamaguard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "description": "LlamaGuard.SOL — AI Safety Consensus Protocol with on-chain settlement",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "proxy": "tsx server/proxy.ts",
+    "web": "npx --yes serve web -l 3000 --cors",
+    "web-v2": "npx --yes serve web-v2 -l 3000 --cors",
+    "dev": "tsx server/proxy.ts & sleep 2 && npx --yes serve web -l 3000 --cors"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^1.6.0"
+  }
+}
